@@ -291,10 +291,7 @@ pub const Monitor = opaque {
 
     extern fn udev_monitor_set_receive_buffer_size(*Monitor, c_int) c_int;
     pub fn setReceiveBufferSize(self: *Monitor, size: usize) Error!void {
-        const ret = udev_monitor_set_receive_buffer_size(
-            self,
-            @intCast(c_int, size),
-        );
+        const ret = udev_monitor_set_receive_buffer_size(self, @intCast(size));
         if (ret < 0) return error.Generic;
     }
 
@@ -302,7 +299,7 @@ pub const Monitor = opaque {
     pub fn getFd(self: *Monitor) Error!std.os.fd_t {
         const ret = udev_monitor_get_fd(self);
         if (ret < 0) return error.Generic;
-        return @intCast(std.os.fd_t, ret);
+        return @intCast(ret);
     }
 
     extern fn udev_monitor_receive_device(*Monitor) ?*Device;
@@ -511,7 +508,7 @@ pub const Queue = opaque {
     pub fn getFd(self: *Queue) Error!std.os.fd_t {
         const ret = udev_queue_get_fd(self);
         if (ret < 0) return error.Generic;
-        return @intCast(std.os.fd_t, ret);
+        return @intCast(ret);
     }
 
     extern fn udev_queue_flush(*Queue) c_int;
