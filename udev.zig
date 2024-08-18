@@ -296,7 +296,7 @@ pub const Monitor = opaque {
     }
 
     extern fn udev_monitor_get_fd(*Monitor) c_int;
-    pub fn getFd(self: *Monitor) Error!std.os.fd_t {
+    pub fn getFd(self: *Monitor) Error!std.posix.fd_t {
         const ret = udev_monitor_get_fd(self);
         if (ret < 0) return error.Generic;
         return @intCast(ret);
@@ -461,12 +461,6 @@ pub const Enumerate = opaque {
         if (ret < 0) return error.Generic;
     }
 
-    extern fn udev_enumerate_add_match_syspath(*Enumerate, [*:0]const u8) c_int;
-    pub fn addMatchSyspath(self: *Enumerate, syspath: [:0]const u8) Error!void {
-        const ret = udev_enumerate_add_match_syspath(self, syspath.ptr);
-        if (ret < 0) return error.Generic;
-    }
-
     extern fn udev_enumerate_scan_devices(*Enumerate) c_int;
     pub fn scanDevices(self: *Enumerate) Error!void {
         const ret = udev_enumerate_scan_devices(self);
@@ -505,7 +499,7 @@ pub const Queue = opaque {
     pub const getQueueIsEmpty = udev_queue_get_queue_is_empty;
 
     extern fn udev_queue_get_fd(*Queue) c_int;
-    pub fn getFd(self: *Queue) Error!std.os.fd_t {
+    pub fn getFd(self: *Queue) Error!std.posix.fd_t {
         const ret = udev_queue_get_fd(self);
         if (ret < 0) return error.Generic;
         return @intCast(ret);
@@ -548,4 +542,8 @@ pub const Hwdb = opaque {
 extern fn udev_util_encode_string([*:0]const u8, [*:0]u8, usize) c_int;
 pub fn encodeString(str: [:0]const u8, str_enc: [:0]u8, len: usize) c_int {
     return udev_util_encode_string(str.ptr, str_enc.ptr, len);
+}
+
+test {
+    std.testing.refAllDeclsRecursive(@This());
 }
