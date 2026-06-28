@@ -1,7 +1,7 @@
 .{
-    .name = "udev",
+    .name = .udev,
     .version = "0.1.0-dev",
-    .minimum_zig_version = "0.13.0",
+    .minimum_zig_version = "0.16.0",
     .paths = .{
         "build.zig",
         "build.zig.zon",
@@ -9,4 +9,5 @@
         "LICENSE",
     },
     .dependencies = .{},
+    .fingerprint = 0x9397a7a5a4fbb067,
 }
